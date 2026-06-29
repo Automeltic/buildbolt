@@ -1,0 +1,77 @@
+{
+  "name": "buildbolt",
+  "version": "1.0.0",
+  "description": "Modern CLI tool that streamlines Docker image building by detecting file changes, caching intermediate layers, and providing real-time build analytics and debugging insights.",
+  "license": "MIT",
+  "author": "BuildBolt",
+  "type": "module",
+  "bin": {
+    "buildbolt": "./dist/cli/main.js"
+  },
+  "main": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist coverage",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --ext .ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run clean && npm run build",
+    "dev": "tsx src/cli/main.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "docker",
+    "build",
+    "cache",
+    "buildkit",
+    "cli",
+    "layer",
+    "analytics",
+    "devtools"
+  ],
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "chalk": "^5.3.0",
+    "chokidar": "^3.6.0",
+    "cliui": "^8.0.1",
+    "dockerode": "^4.0.2",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "glob": "^11.0.0",
+    "pino": "^9.4.0",
+    "pino-pretty": "^11.2.2",
+    "ws": "^8.18.0",
+    "yaml": "^2.5.1"
+  },
+  "optionalDependencies": {
+    "ioredis": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/dockerode": "^3.3.31",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.10",
+    "@types/ws": "^8.5.12",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.0",
+    "tsx": "^4.19.1",
+    "typescript": "^5.5.4",
+    "vitest": "^2.1.1"
+  }
+}
